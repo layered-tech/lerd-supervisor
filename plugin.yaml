@@ -1,0 +1,14 @@
+api_version: 1
+name: supervisor
+lerd: ">=2.0"
+platforms: [macos]
+version: 1.1.0
+description: Create and manage Supervisor tunnels, edit configs and follow logs.
+docs: DOCS.md
+icon: ui/icon.svg
+screenshots: [docs/tunnels.png, docs/new-tunnel.png]
+api:
+  - {path: status, methods: [GET], run: bin/bridge, loopback_only: true}
+  - {path: manage, methods: [POST], run: bin/bridge, loopback_only: true, timeout: 90s}
+ui:
+  page: {title: Supervisor, icon: ui/icon.svg, entry: ui/index.html}

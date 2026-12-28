@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+for prefix in /opt/homebrew /usr/local; do
+    python="$prefix/opt/supervisor/libexec/bin/python"
+    if [ -x "$python" ] && [ -f "$prefix/etc/supervisord.conf" ]; then
+        exec "$python" -IB "$LERD_PLUGIN_DIR/bin/manager.py" "$prefix"
+    fi
+done
+echo '{"error":"Homebrew Supervisor was not found. Install supervisor with Homebrew and set up supervisord.conf."}'

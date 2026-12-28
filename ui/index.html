@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supervisor</title>
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+  <main>
+    <header class="lerd-card lerd-toolbar">
+      <div class="service">
+        <div class="lerd-toolbar">
+          <h1>Homebrew Supervisor</h1>
+          <span id="service" class="lerd-pill">Connecting</span>
+          <span id="version" class="lerd-muted"></span>
+        </div>
+        <div id="directory" class="lerd-muted lerd-mono"></div>
+      </div>
+      <span class="spacer"></span>
+      <label class="lerd-toolbar"><input id="auto" type="checkbox" checked> Live updates</label>
+      <button id="refresh"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 7a6 6 0 1 0-1 4M10 7h4V3"/></svg>Refresh</button>
+      <button id="controls" hidden>Service controls</button>
+    </header>
+    <div id="alert" class="lerd-card lerd-toolbar" role="status" hidden>
+      <span id="level" class="lerd-pill"></span><span id="message"></span>
+      <span class="spacer"></span><button id="dismiss">Dismiss</button>
+    </div>
+    <p id="unavailable" class="lerd-muted" hidden>Supervisor is unreachable. You can still edit files. Check the Homebrew service and its Unix socket.</p>
+    <div class="lerd-toolbar tools">
+      <h2>Tunnels</h2>
+      <span class="spacer"></span>
+      <input type="search" id="search" placeholder="Find a tunnel or file" aria-label="Find a tunnel or file">
+      <button id="reread" title="Ask Supervisor to detect changes on disk without restarting programs" disabled>Reread configs</button>
+      <button id="newTunnel" class="primary" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg>New tunnel</button>
+    </div>
+    <nav id="filters" class="lerd-tabs" aria-label="Filter tunnels"></nav>
+    <div class="lerd-card flush">
+      <table id="programs" hidden>
+        <thead><tr><th>Program &amp; config</th><th>State</th><th>Autostart</th><th>Auto-restart</th><th>Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" class="lerd-empty">Reading program configs…</div>
+    </div>
+    <div class="lerd-toolbar foot lerd-muted">
+      <span id="note">Process states come from Supervisor. Autostart and auto-restart reflect the saved files.</span>
+      <span class="spacer"></span>
+      <span id="updated"></span>
+    </div>
+    <details id="skipped" hidden><summary></summary><p class="lerd-mono"></p></details>
+  </main>
+  <dialog id="editor" aria-labelledby="filename">
+    <h2 id="filename"></h2>
+    <p id="editorNote" class="lerd-muted"></p>
+    <nav id="editorTabs" class="lerd-tabs" aria-label="Config sections">
+      <button data-panel="tunnel" aria-selected="true">Tunnel</button>
+      <button data-panel="process">Start &amp; stop</button>
+      <button data-panel="logging">Logging</button>
+      <button data-panel="advanced">Advanced</button>
+      <button data-panel="raw">Raw INI</button>
+    </nav>
+    <div id="editBody">
+      <form id="configFields" autocomplete="off" spellcheck="false"></form>
+      <div id="raw" hidden>
+        <p class="lerd-muted">The complete INI can contain credentials. Keep this window private.</p>
+        <textarea id="source" class="lerd-mono" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Supervisor INI config" aria-describedby="editorNote" wrap="off"></textarea>
+      </div>
+    </div>
+    <p id="editError" role="alert" hidden></p>
+    <div class="lerd-toolbar">
+      <button id="previous" hidden>Load previous version</button>
+      <button id="compare" disabled>Review changes</button>
+      <span class="spacer"></span>
+      <button id="cancel">Cancel</button>
+      <button id="save" class="primary" disabled>Save config</button>
+    </div>
+  </dialog>
+  <dialog id="logs" aria-labelledby="logTitle">
+    <div class="lerd-toolbar">
+      <h2 id="logTitle"></h2>
+      <span id="logState" class="lerd-pill"></span>
+      <span class="spacer"></span>
+      <label class="lerd-toolbar"><input id="follow" type="checkbox" checked> Follow</label>
+      <button id="logRefresh">Refresh</button>
+      <button id="logClose">Close</button>
+    </div>
+    <div class="lerd-tabs">
+      <button data-channel="stdout">Output</button>
+      <button data-channel="stderr">Errors</button>
+    </div>
+    <div class="lerd-toolbar">
+      <input id="logFilter" type="search" placeholder="Filter lines" aria-label="Filter log lines">
+      <select id="logLimit" aria-label="Log line limit">
+        <option value="100">Last 100 lines</option>
+        <option value="300" selected>Last 300 lines</option>
+        <option value="1000">Last 1,000 lines</option>
+      </select>
+      <span class="spacer"></span>
+      <span id="logInfo" role="status" class="lerd-muted"></span>
+    </div>
+    <pre class="lerd-card lerd-mono" id="logText" tabindex="0" aria-label="Log content"></pre>
+    <div class="lerd-muted lerd-mono" id="logPath"></div>
+  </dialog>
+  <dialog id="serviceDialog" aria-labelledby="serviceTitle">
+    <h2 id="serviceTitle">Homebrew Supervisor</h2>
+    <p id="serviceInfo"></p>
+    <div class="lerd-toolbar">
+      <button id="closeService">Cancel</button>
+      <span class="spacer"></span>
+      <button data-service="service-start">Start service</button>
+      <button data-service="service-stop" class="danger">Stop service</button>
+      <button data-service="service-restart">Restart service</button>
+    </div>
+  </dialog>
+  <dialog id="question" aria-labelledby="questionTitle" aria-describedby="detail">
+    <h2 id="questionTitle"></h2><p id="detail"></p>
+    <div class="lerd-toolbar"><button id="no">Cancel</button><button id="yes" class="primary"></button></div>
+  </dialog>
+  <script src="lerd.js"></script>
+  <script src="app.js"></script>
+  <script src="editor.js"></script>
+  <script src="logs.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+main { max-width: 1400px; margin: 0 auto; }
+h1, h2 { margin: 0; }
+dialog h2 { margin-bottom: 6px; }
+header .lerd-toolbar, .actions, .foot { margin-bottom: 0; }
+header { gap: 12px; }
+header .service { min-width: 0; }
+#directory { overflow-wrap: anywhere; margin-top: 3px; }
+.tools { margin: 20px 0 12px; }
+.tools input { width: min(235px, 100%); }
+.lerd-tabs { flex-wrap: wrap; }
+.lerd-tabs button { gap: 7px; }
+td { padding-block: 10px; }
+td:first-child, .sub, dialog, #message, #skipped { overflow-wrap: anywhere; }
+td:first-child { width: 28%; }
+td:nth-child(2) { width: 23%; }
+th:last-child { text-align: right; }
+.actions { gap: 6px; justify-content: end; }
+.actions button, .actions svg { flex-shrink: 0; }
+.sub { display: block; margin-top: 3px; }
+.foot { margin-top: 10px; }
+svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#serviceDialog, #question { max-width: calc(100vw - 72px); }
+#detail { white-space: pre-line; }
+#alert { flex-wrap: nowrap; }
+@media (max-width: 940px) {
+  td, th { padding-inline: 8px; }
+  td:first-child, td:nth-child(2) { width: auto; }
+}
+@media (max-width: 760px) {
+  thead { display: none; }
+  tr { display: grid; grid-template-columns: 1fr 1fr; }
+  tr td { padding: 8px 12px; min-width: 0; }
+  tr td:nth-child(n+3) { border-top-style: none; padding-top: 0; }
+  tr td:last-child { grid-column: span 2; }
+  .actions { justify-content: start; }
+  td[data-label]::before { content: attr(data-label) ' '; }
+  .service { flex-basis: 100%; }
+  header .spacer { display: none; }
+  .tools h2 { flex-basis: 100%; }
+  .tools .spacer { display: none; }
+  .tools input { flex: 1; min-width: 120px; }
+}
+#editor, #logs { width: min(860px, calc(100vw - 76px)); }
+#editor[open] { display: flex; flex-direction: column; max-height: calc(100dvh - 72px); }
+#editBody { overflow: auto; height: min(428px, 59dvh); margin-bottom: 14px; padding: 3px; }
+#configFields section { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 18px; align-items: start; }
+#configFields .field { display: grid; min-width: 0; gap: 4px; }
+#configFields .lerd-label { margin: 6px 0 0; }
+#configFields .wide { grid-column: 1 / -1; }
+#configFields input, #configFields select { width: 100%; min-width: 0; }
+#configFields .lerd-toolbar { margin: 0; flex-wrap: nowrap; }
+#configFields .field input:not([type="checkbox"]) { flex: 1; }
+#configFields .lerd-muted { overflow-wrap: anywhere; }
+#configFields .field textarea { box-sizing: border-box; width: 100%; resize: vertical; min-height: 68px; }
+#raw { height: 100%; display: flex; flex-direction: column; }
+#source { flex: 1; min-height: 120px; margin: 0; resize: none; padding: 12px; tab-size: 4; }
+#logText { white-space: pre-wrap; overflow: auto; overflow-wrap: anywhere; height: min(50vh, 460px); margin: 0 0 10px; }
+#logs h2 { margin: 0; }
+#logs .lerd-toolbar { margin-bottom: 12px; justify-content: start; }
+#logs label.lerd-toolbar { margin-bottom: 0; }
+#logPath { overflow-wrap: anywhere; }
+#logs input[type="search"] { max-width: 100%; }
+#editError { margin-bottom: 10px; }
+@media(max-width: 640px) {
+  #configFields section { grid-template-columns: minmax(0,1fr); }
+  #editorTabs { gap: 9px; }
+  #editor .lerd-toolbar .spacer { display: none; }
+  #editor .lerd-toolbar { justify-content: start; }
+}
